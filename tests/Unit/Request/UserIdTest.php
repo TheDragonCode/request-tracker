@@ -38,10 +38,8 @@ test('Fallback to existing header when null', function () {
 });
 
 test('getUserId() returns 0 when nothing present', function () {
-    $header = new TrackerHeader;
-
     $request   = makeRequest();
-    $telemetry = new TrackerRequest($request, $header);
+    $telemetry = new TrackerRequest($request);
     expect($telemetry->getUserId())->toBeNull();
 });
 

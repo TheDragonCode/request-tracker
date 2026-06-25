@@ -24,18 +24,17 @@ composer require dragon-code/request-tracker
 ### Using Default Header Names
 
 ```php
-use DragonCode\RequestTracker\TrackerHeader;
 use DragonCode\RequestTracker\TrackerRequest;
 use Symfony\Component\HttpFoundation\Request;
 
 /** @var Request $request */
 $request = /* ... */;
 
-$tracker = new TrackerRequest($request, new TrackerHeader);
+$tracker = new TrackerRequest($request);
 
 function tracker(Request $request, ?int $userId = null): Request
 {
-    return (new TrackerRequest($request, new TrackerHeader))
+    return (new TrackerRequest($request))
         ->userId($userId)
         ->ip()
         ->traceId()
@@ -52,18 +51,17 @@ tracker($request);
 ### Custom Headers
 
 ```php
-use DragonCode\RequestTracker\TrackerHeader;
 use DragonCode\RequestTracker\TrackerRequest;
 use Symfony\Component\HttpFoundation\Request;
 
 /** @var Request $request */
 $request = /* ... */;
 
-$tracker = new TrackerRequest($request, new TrackerHeader);
+$tracker = new TrackerRequest($request);
 
 function tracker(Request $request, ?int $userId = null): Request
 {
-    return (new TrackerRequest($request, new TrackerHeader))
+    return (new TrackerRequest($request))
         ->userId($userId)
         ->ip()
         ->traceId()
@@ -90,12 +88,17 @@ return $item->headers->get('Some-Header'); // qwerty
 
 ```php
 use DragonCode\RequestTracker\TrackerHeader;
+use DragonCode\RequestTracker\TrackerRequest;
+use Symfony\Component\HttpFoundation\Request;
 
-return new TrackerHeader(
+$headers = new TrackerHeader(
     userId: 'Some-User-Id',
     ip: 'Some-IP',
     traceId: 'Some-Trace-Id',
 );
+
+/** @var Request $request */
+return new TrackerRequest($request, $headers);
 ```
 
 ## License

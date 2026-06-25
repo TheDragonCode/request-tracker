@@ -15,20 +15,16 @@ test('If telemetry header exists, it wins', function () {
 });
 
 test('HTTP_X_REAL_IP (non-standard header name checked by the class)', function () {
-    $header = new TrackerHeader;
-
     $request = makeRequest();
     $request->headers->set('HTTP_X_REAL_IP', '198.51.100.20');
-    $telemetry = new TrackerRequest($request, $header);
+    $telemetry = new TrackerRequest($request);
 
     expect($telemetry->getIp())->toBe('198.51.100.20');
 });
 
 test('client ip (REMOTE_ADDR)', function () {
-    $header = new TrackerHeader;
-
     $request   = makeRequest([], ['REMOTE_ADDR' => '192.0.2.30']);
-    $telemetry = new TrackerRequest($request, $header);
+    $telemetry = new TrackerRequest($request);
 
     expect($telemetry->getIp())->toBe('192.0.2.30');
 });

@@ -16,10 +16,8 @@ test('If header exists, return it', function () {
 });
 
 test('When absent, generate UUID', function () {
-    $header = new TrackerHeader;
-
     $request   = makeRequest();
-    $telemetry = new TrackerRequest($request, $header);
+    $telemetry = new TrackerRequest($request);
     $generated = $telemetry->getTraceId();
 
     expect(Uuid::isValid($generated))->toBeTrue()

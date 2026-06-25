@@ -15,7 +15,7 @@ class TrackerRequest
 {
     public function __construct(
         protected Request $request,
-        protected TrackerHeader $header,
+        protected TrackerHeader $header = new TrackerHeader,
         protected TrackerUuid $uuid = new TrackerUuid,
     ) {}
 

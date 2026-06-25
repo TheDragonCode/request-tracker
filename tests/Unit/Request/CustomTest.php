@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use DragonCode\RequestTracker\TrackerHeader;
 use DragonCode\RequestTracker\TrackerRequest;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -10,8 +9,7 @@ it('sets header from callback when header is absent and casts ints to strings', 
     $headerName = 'Some-Header';
 
     $request   = makeRequest();
-    $header    = new TrackerHeader;
-    $telemetry = new TrackerRequest($request, $header);
+    $telemetry = new TrackerRequest($request);
 
     $telemetry->custom($headerName, function (Request $req) {
         expect($req)->toBeInstanceOf(Request::class);
@@ -28,8 +26,7 @@ it('preserves existing header and does not call the callback when header is pres
     $request = makeRequest([$headerName => 'qwerty']);
 
     $called    = false;
-    $header    = new TrackerHeader;
-    $telemetry = new TrackerRequest($request, $header);
+    $telemetry = new TrackerRequest($request);
 
     $telemetry->custom($headerName, function () use (&$called) {
         $called = true;

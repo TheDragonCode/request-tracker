@@ -16,6 +16,7 @@ class TrackerRequest
     public function __construct(
         protected Request $request,
         protected TrackerHeader $header,
+        protected TrackerUuid $uuid = new TrackerUuid,
     ) {}
 
     public function userId(int|string|null $id = null): static
@@ -69,7 +70,7 @@ class TrackerRequest
             return $id;
         }
 
-        return TrackerUuid::get();
+        return $this->uuid->generate();
     }
 
     public function custom(string $header, Closure $callback): static
